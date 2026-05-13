@@ -416,7 +416,7 @@ class FullSite extends React.Component {
       bigHighlightItem: {
         img: "https://fogtower.s3.us-east-1.amazonaws.com/Music/ExciteO5-small.jpg",
         link: "https://foglabs.bandcamp.com/album/excite-o",
-        title: "Coming May 22nd - Excite-O, the new album from Fog Labs"
+        title: "May 22nd, Excite-O, the new album from Fog Labs"
         
       },
 
@@ -513,7 +513,7 @@ class FullSite extends React.Component {
   componentWillMount(){
     
     // get freaky blocks
-    this.getAniblocks(0);
+    this.getAniblocks(12);
     // get couple random boxes
     this.getShowcaseItems(0)
 
