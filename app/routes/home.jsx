@@ -1,7 +1,12 @@
 import React, { Component } from 'react'
 // import { Howl } from 'howler'
-import { data } from "../data/data"
+// import { data } from "../data/data"
+import data from "../data/sexydata.json"
 import { shuffle } from "../util/helpers"
+
+function thumbURL(url){
+  return url.replace(".png", "-thumb.png")
+}
 
 export function meta({}) {
   return [
@@ -88,7 +93,6 @@ class App extends Component {
   }
 
   render() {
-    console.log(HOST)
     return (
       <div className="container">
         <FullSite start3d={ this.start3d } handleSceneToggle={ this.handleSceneToggle } />
@@ -99,11 +103,11 @@ class App extends Component {
 
 function linkboxTitle(bigname, smallname) {
   return (
-          <span className="linkbox-title center">
-            <div className="lora linkbox-title-big">{ bigname }</div>
-            <div className="lora linkbox-title-small">{ smallname }</div>
-          </span>
-        );
+    <span className="linkbox-title center">
+      <div className="lora linkbox-title-big">{ bigname }</div>
+      <div className="lora linkbox-title-small">{ smallname }</div>
+    </span>
+  )
 }
 
 function LinkBox(props){
@@ -351,7 +355,7 @@ function ShowcaseItem(props){
   } else {
     // IMAGE
 
-    let thumb = props.img.replace(/https:\/\/s3.amazonaws.com\/fogtower\/(.*)\/(.*)\.(.*)/g, 'https://s3.amazonaws.com/fogtower/$1/thumbs/$2-thumb.$3')
+    let thumb = thumbURL(props.img)
     return (
       <a href={props.link} onClick={ () => props.handleShowcaseClick(props.index) } style={ {animationDelay: props.index*2 + "s", backgroundImage: "url(" + thumb + ")" } } className={ showcaseClass }>
         
@@ -396,7 +400,7 @@ class FullSite extends React.Component {
   constructor(props){
     super(props)
     this.state = {
-      category: 0,
+      category: TIMELINE,
       boxes: [],
       secrets: [],
       aniblocks: [],
@@ -414,9 +418,9 @@ class FullSite extends React.Component {
       showcaseActiveVideo: null,
 
       bigHighlightItem: {
-        img: "https://fogtower.s3.us-east-1.amazonaws.com/Music/ExciteO5-small.jpg",
+        img: "https://fogtower.s3.us-east-1.amazonaws.com/images/ExciteO5-small.png",
         link: "https://foglabs.bandcamp.com/album/excite-o",
-        title: "May 22nd, Excite-O, the new album from Fog Labs"
+        title: "Now Available on CD and Bandcamp: Excite-O, the exciting album from Fog Labs"
         
       },
 
@@ -712,8 +716,6 @@ class FullSite extends React.Component {
 
   showBoxes(){
     var boxes = this.state.boxes || {}
-    // return boxes.map((box, box_index) => box ? <Box key={box_index} title={box.title} body={box.body} img={box.img} link={box.link} /> : "" );
-
     var boxKeys = Object.keys(boxes)
     return boxKeys.map((boxId, index) => {
       let box = boxes[ boxId ]
@@ -917,7 +919,7 @@ function Secret(props){
   return (
     <div className={ classes }>
       { props.title }
-      <img className="img" src={ props.img } />
+      <img className="img" src={ thumbURL(props.img) } />
     </div>
   );
 }
@@ -966,7 +968,8 @@ class Timeline extends React.Component {
     var albums = Object.values(data).filter((work) => work.is_album === 1).map((work) => work.time_end)
     var max_time = Math.max( ...albums )
     this.setState({
-      time_start: Math.floor( Math.random() * max_time ),
+      // time_start: Math.floor( Math.random() * max_time ),
+      time_start: 0,
       totalTime: max_time
     }, () => {
       // now get my initial works
@@ -1463,22 +1466,23 @@ class Works extends React.Component {
 
       if(work){
         return (
-          <Work key={ index }
-                workId={ workId }
-                bigView={ this.props.bigView }
-                setBigView={ this.props.setBigView }
-                nextBigView={ this.nextBigView }
-                prevBigView={ this.prevBigView }
+          <Work
+            key={ index }
+            workId={ workId }
+            bigView={ this.props.bigView }
+            setBigView={ this.props.setBigView }
+            nextBigView={ this.nextBigView }
+            prevBigView={ this.prevBigView }
 
-                showDesc={ this.state.showDesc }
-                toggleShowDesc={ this.toggleShowDesc }
-                title={work.title}
+            showDesc={ this.state.showDesc }
+            toggleShowDesc={ this.toggleShowDesc }
+            title={work.title}
 
-                // works call it desc, boxes call this body
-                desc={work.desc || work.body}
-                img={work.img}
-                link={work.link}
-                characters={this.showCharacters(chars)}
+            // works call it desc, boxes call this body
+            desc={work.desc || work.body}
+            img={work.img}
+            link={work.link}
+            characters={this.showCharacters(chars)}
           />
         )
       } else {
@@ -1496,18 +1500,10 @@ class Work extends React.Component {
   }
 
   imgSrc(){
-    return this.props.img.replace(/https:\/\/s3.amazonaws.com\/fogtower\/(.*)\/(.*).jpg/g, 'https://s3.amazonaws.com/fogtower/$1/thumbs/$2-thumb.jpg');
-
-    
     if(this.props.bigView == this.props.workId){
-      return this.props.img;
+      return this.props.img
     } else {
-      // console.log("I did it ")
-      // let filename = this.props.img.replace(/^.*[\\\/]/, '')
-      // let filenamenoext = filename.replace(/\.[^/.]+$/, "")
-      // let fullpath = this.props.img.substring(0, this.props.img.lastIndexOf("/"));
-      // return this.props.img.replace(/https:\/\/s3.amazonaws.com\/fogtower\/(.*).jpg/g, 'https://s3.amazonaws.com/fogtower/thumbs/$1-thumb.jpg');
-      return this.props.img.replace(/https:\/\/s3.amazonaws.com\/fogtower\/(.*)\/(.*).jpg/g, 'https://s3.amazonaws.com/fogtower/$1/thumbs/$2-thumb.jpg');
+      return thumbURL(this.props.img)
     }
   }
 
