@@ -1002,15 +1002,10 @@ class Timeline extends React.Component {
   }
 
   getWorks(time_start=0, time_end){
-    
-    var worksHash = Object.values(data).filter((work) => work.time_start >= time_start && work.time_end <= time_end)  
-
-
-    var albums = Object.values(data).filter((work) => work.is_album === 1).map((work) => work.time_end)
-    var max_time = Math.max( ...albums )
-
-
-
+    var albums = Object.values(data).filter((work) => work.is_album === 1)
+    var worksHash = albums.filter((work) => work.time_start >= time_start && work.time_end <= time_end)  
+    var albumTimes = albums.map((work) => work.time_end)
+    var max_time = Math.max( albumTimes )
 
     this.setState({
       currentWorks: worksHash,
@@ -1027,49 +1022,6 @@ class Timeline extends React.Component {
       // this.reconcileWorks()
     })
 
-
-
-    // var uri = HOST + "/works?time_start=" + time_start + "&time_end=" + time_end
-
-    // // hit the uri, then do stuff with it
-    // fetch(uri).then(res => res.json()).then(
-    //   (worksHash) => {
-
-    //     let workKeys = Object.keys(worksHash)
-    //     if(workKeys.length > 0){
-
-    //       let last_album_end = 0
-    //       workKeys.forEach((wk) => { 
-    //         if(worksHash[wk].time_end > last_album_end){
-    //           last_album_end = worksHash[wk].time_end
-    //         }
-    //       })
-
-    //       // change the works, set the range for display, and then callback to draw them
-    //       this.setState({
-    //         currentWorks: worksHash,
-    //         // set so that the slider only shows relevant time range
-    //         time_start: time_start,
-    //         // only one handle now, so end is always maxtime
-    //         time_end: last_album_end
-    //       }, function(){ 
-    //         // callback from setstate
-    //         // if(workKeys.length > 0){
-    //         //   this.getCharacters(worksHash)
-    //         // }
-
-    //         this.reconcileWorks()
-    //       })
-    //     }
-    //   },
-
-    //   (error) => {
-    //     console.log(error)
-    //     this.setState({
-    //       currentWorks: {}
-    //     })
-    //   }
-    // )
   }
 
   // timeline 3d
