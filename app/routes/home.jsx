@@ -401,7 +401,7 @@ class FullSite extends React.Component {
   constructor(props){
     super(props)
     this.state = {
-      category: TIMELINE,
+      category: Math.floor(Math.random()*8),
       boxes: [],
       secrets: [],
       aniblocks: [],
@@ -520,7 +520,7 @@ class FullSite extends React.Component {
     // get freaky blocks
     this.getAniblocks(12);
     // get couple random boxes
-    this.getShowcaseItems(0)
+    this.getShowcaseItems(8)
 
     // this.getBigHighlight("Shape Eater")
   }
@@ -805,9 +805,6 @@ class FullSite extends React.Component {
       headerMainClasses = 'header-main-hide'
 
       let boxes = this.state.showcaseItems.slice(0,1)
-      // let players = []
-      // let player
-
       cubes = (
         <CubeDisplay
           handleCubeClick={ this.handleCubeClick }
