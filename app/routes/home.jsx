@@ -5,7 +5,7 @@ import data from "../data/sexydata.json"
 import { shuffle } from "../util/helpers"
 
 function thumbURL(url){
-  return url.replace(".png", "-thumb.png")
+  return !url.endsWith("hqdefault.jpg") ? url.replace(".png", "-thumb.png") : url
 }
 
 export function meta({}) {
@@ -207,8 +207,9 @@ function Cube(props){
 }
 
 function PleasantItem(props) {
+  let thumb = thumbURL(props.img)
   return (
-    <a href={props.link} className={ "pleasant-item pleasant-item-" + props.pleasantType } style={ {backgroundImage: "url(" + props.img + ")"} } >
+    <a href={props.link} className={ "pleasant-item pleasant-item-" + props.pleasantType } style={ {backgroundImage: "url(" + thumb + ")"} } >
       <div className="lora pleasant-item-title">{ props.title }</div>
     </a>
   )
