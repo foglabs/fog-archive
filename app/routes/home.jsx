@@ -336,10 +336,10 @@ function ShowcaseItem(props){
     } else {
       content = (
         <div className="showcase-item-desc">
-          <a href={ props.link } className="showcase-item-title lora">
+          <span className="showcase-item-title lora">
             <div className="showcase-item-title-text">{ title }</div>
             <div className="showcase-item-gobutton lora">GO</div>
-          </a>
+          </span>
           <div className="showcase-item-desc-text">{ desc }</div>
         </div>
       )
@@ -401,7 +401,8 @@ class FullSite extends React.Component {
   constructor(props){
     super(props)
     this.state = {
-      category: Math.floor(Math.random()*8),
+      // category: Math.floor(Math.random()*8),
+      category: CUSTOM,
       boxes: [],
       secrets: [],
       aniblocks: [],
@@ -421,7 +422,7 @@ class FullSite extends React.Component {
       bigHighlightItem: {
         img: "https://fogtower.s3.us-east-1.amazonaws.com/images/ExciteO5-small.png",
         link: "https://foglabs.bandcamp.com/album/excite-o",
-        title: "Now Available on CD and Bandcamp: Excite-O, the exciting album from Fog Labs"
+        title: "Coming to streaming December 4th - Excite-O!"
         
       },
 
@@ -625,7 +626,7 @@ class FullSite extends React.Component {
   // view/design stuff
   randomAniBlock(i){
     return (
-      <div style={ {backgroundColor: this.randomHexColor(255)} } key={i} className={ 'ani-block ' + this.randomColorSpeed() }></div>
+      <div style={ {backgroundColor: this.randomHexColor(255)} } key={i} className={ 'ani-block ' + this.randomColorSpeed() } />
     )
   }
 
@@ -636,8 +637,8 @@ class FullSite extends React.Component {
       r = Math.floor(Math.random()*max)
       return "#" + this.componentToHex(r) + this.componentToHex(r) + this.componentToHex(r)
     } else {
-      r = Math.floor(Math.random()*max)/2
-      g = Math.floor(Math.random()*max)/4
+      r = Math.floor((Math.random()*max)/2)
+      g = Math.floor((Math.random()*max)/4)
       b = Math.floor(Math.random()*max)
       return "#" + this.componentToHex(r) + this.componentToHex(g) + this.componentToHex(b)
     }

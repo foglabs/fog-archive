@@ -159,7 +159,7 @@ a.pleasant-item div.pleasant-item-title {
   background-size: cover;
   border-radius: 16px;
 
-  transition: top 1s, left 1s;
+  /*transition: top 1s, left 1s;*/
 }
 
 #big-highlight.off {
@@ -183,6 +183,39 @@ a.pleasant-item div.pleasant-item-title {
   position: absolute;
   top: 0em;
 }
+
+
+#big-highlight-container a {
+  position: absolute;
+  -webkit-animation: logo-breathe-animation 8s ease-in-out infinite;
+  -moz-animation: logo-breathe-animation 8s ease-in-out infinite;
+  animation: logo-breathe-animation 8s ease-in-out infinite;
+}
+
+@-webkit-keyframes logo-breathe-animation {
+  0% {
+    font-size: initial;
+    left: 0;
+    top: 0;
+  }
+  25% {
+    top: -1%;
+  }
+  50% {
+    font-size: 1.05em;
+    left: -1%;
+  }
+  75% {
+    top: 1%;
+  }
+  100% {
+    font-size: initial;
+    left: 0;
+    top: 0;
+  }
+}
+
+
 
 .showcase-container {
   position: relative;
@@ -311,7 +344,7 @@ a.showcase-item-big div.showcase-item-desc {
   margin-left: 10vw;
 }
 
-a.showcase-item-big div.showcase-item-desc a.showcase-item-title  {
+a.showcase-item-big div.showcase-item-desc span.showcase-item-title  {
   width: 10vw;
 }
 
@@ -428,13 +461,7 @@ div#scene-back {
   width: 100%;
   background-size: cover;
 }
-@-webkit-keyframes logo-breathe-animation {
-  from {
-    opacity: 0.4;
-  } to {
-    opacity: 1;
-  }
-}
+
 .alt-logo {
   opacity: 0.4;
 /*  -webkit-animation: logo-breathe-animation 3s linear infinite;
@@ -1068,9 +1095,6 @@ input[type="range"] {
   opacity: 1;
   transition: visibility 0s 0.36s, opacity 0.36s linear;
 }
-
-
-
 
 /*cube stuff */
 .cubes-container {
@@ -1928,4 +1952,9 @@ body {
   }
 }
 
+@media only screen and (min-width: 1600px){
+  #big-highlight {
+    margin-left: 55em;
+  }
+}
 /*media abofve */
