@@ -422,7 +422,7 @@ class FullSite extends React.Component {
       bigHighlightItem: {
         img: "https://fogtower.s3.us-east-1.amazonaws.com/images/ExciteO5-small.png",
         link: "https://foglabs.bandcamp.com/album/excite-o",
-        title: "Coming to streaming December 4th - Excite-O!"
+        title: "Excite-O - the irresistible LP on CD and Streaming Worldwide"
         
       },
 
